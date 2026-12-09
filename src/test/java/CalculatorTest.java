@@ -1,6 +1,6 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 class CalculatorTest {
 
     @Test
@@ -27,5 +27,20 @@ class CalculatorTest {
     int result = calculator.multiply(3, 4);
 
     assertEquals(12, result);
+}
+@Test
+void divisionWorks() {
+    Calculator calculator = new Calculator();
+
+    assertEquals(2.5, calculator.divide(5, 2), 0.000001);
+}
+
+@Test
+void divisionByZeroThrowsException() {
+    Calculator calculator = new Calculator();
+
+    assertThrows(IllegalArgumentException.class, () -> {
+        calculator.divide(5, 0);
+    });
 }
 }
